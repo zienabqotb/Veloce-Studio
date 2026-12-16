@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veloce Studio — High-Conversion Frontend Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="#" class="brand" aria-label="Veloce Studio Home">
+        <span class="brand__mark">VS</span>
+        <span class="brand-name">Veloce Studio</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#pricing" class="btn btn--ghost">See Pricing</a>
+        <a href="#capabilities" class="btn btn--primary">Explore Capabilities</a>
+      </div>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="openDrawerBtn"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+    <div>
+      <div class="mobile-drawer__header">
+        <a href="#" class="brand">
+          <span class="brand__mark">VS</span>
+          <span class="brand-name">Veloce Studio</span>
+        </a>
+        <button type="button" class="menu-toggle" id="closeDrawerBtn" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-drawer__links" aria-label="Mobile Links">
+        <a href="#capabilities" class="drawer-link">Capabilities</a>
+        <a href="#pricing" class="drawer-link">Pricing</a>
+        <a href="#faq" class="drawer-link">FAQ</a>
+      </nav>
+    </div>
+
+    <div class="drawer-cta-group">
+      <a href="#pricing" class="btn btn--ghost drawer-link">See Pricing</a>
+      <a href="#capabilities" class="btn btn--primary drawer-link">Explore Capabilities</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div>
+          <div class="eyebrow">Frontend Engineering for Modern Teams</div>
+          <h1 class="hero__title">
+            Interfaces built to convert, <span>engineered for speed.</span>
+          </h1>
+          <p class="hero__subtitle">
+            We craft responsive landing pages, interactive dashboards, and design systems
+            with clean architecture, crisp typography, and measurable performance.
+          </p>
+
+          <div class="hero__cta-row">
+            <a href="#capabilities" class="btn btn--primary">Explore Capabilities</a>
+            <a href="#pricing" class="btn btn--ghost">See Pricing</a>
+          </div>
+
+          <div class="hero__metrics">
+            <div class="metric">
+              <strong>99/100</strong>
+              <span>Performance Score</span>
+            </div>
+            <div class="metric">
+              <strong>&lt; 1.1s</strong>
+              <span>First Contentful Paint</span>
+            </div>
+            <div class="metric">
+              <strong>100%</strong>
+              <span>Responsive Across Viewports</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Telemetry Preview -->
+        <div class="preview-panel" aria-label="Interactive UI Benchmark Preview">
+          <div class="preview-panel__top">
+            <div class="dots" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </div>
+            <div class="mode-pills" role="group" aria-label="Benchmark Scenario">
+              <button type="button" class="mode-pill" data-scenario="landing" aria-pressed="true">
+                Landing Page
+              </button>
+              <button type="button" class="mode-pill" data-scenario="dashboard" aria-pressed="false">
+                Web App UI
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-screen">
+            <div class="preview-screen__header">
+              <span class="preview-screen__title" id="previewTitle">SaaS Conversion Funnel</span>
+              <span class="preview-screen__badge" id="previewBadge">Optimized</span>
+            </div>
+
+            <div class="bars">
+              <div class="bar-item">
+                <div class="bar-item__meta">
+                  <span id="metricLabel1">Above-the-Fold Clarity</span>
+                  <span id="metricVal1">96%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" id="bar1" style="width: 96%;"></div>
+                </div>
+              </div>
+
+              <div class="bar-item">
+                <div class="bar-item__meta">
+                  <span id="metricLabel2">Mobile Responsiveness</span>
+                  <span id="metricVal2">99%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" id="bar2" style="width: 99%;"></div>
+                </div>
+              </div>
+
+              <div class="bar-item">
+                <div class="bar-item__meta">
+                  <span id="metricLabel3">CTA Interaction Rate</span>
+                  <span id="metricVal3">88%</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" id="bar3" style="width: 88%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="preview-footer">
+              <span id="previewNote">Avg. turnaround: 5 business days</span>
+              <strong id="previewHighlight">+38% Lift</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities Bento Grid -->
+    <section id="capabilities">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Capabilities</div>
+          <h2>Everything your product needs on the frontend</h2>
+          <p>
+            Focused execution across marketing pages, product interfaces, and component
+            systems without bloated code.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-card--wide">
+            <div>
+              <span class="bento-card__tag">High-Impact Pages</span>
+              <h3>Conversion-Focused Landing Pages</h3>
+              <p>
+                Structured visual hierarchy, clear value propositions, and responsive layouts
+                designed to guide visitors smoothly toward your primary call to action on mobile
+                and desktop.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <span class="bento-card__tag">Design Systems</span>
+              <h3>Figma to Production UI</h3>
+              <p>
+                Pixel-aware implementation with reusable tokens, accessible focus states, and
+                consistent spacing across screens.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <span class="bento-card__tag">Data &amp; Workflows</span>
+              <h3>Dashboards &amp; Web Apps</h3>
+              <p>
+                Clean tables, filter controls, state handling, and API integration built for
+                clarity under real data loads.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <span class="bento-card__tag">Performance</span>
+              <h3>Speed &amp; Layout Stability</h3>
+              <p>
+                Lean assets, fluid typography, and zero jarring layout shifts so users stay
+                engaged from the first second.
+              </p>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div>
+              <span class="bento-card__tag">Accessibility</span>
+              <h3>Keyboard &amp; Screen-Reader Ready</h3>
+              <p>
+                Semantic landmarks, strong contrast ratios, and clear interactive states across
+                every component.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Pricing</div>
+          <h2>Transparent engagement models</h2>
+          <p>
+            Choose a fixed-scope build for a fast launch or ongoing sprint support as your
+            product evolves.
+          </p>
+        </div>
+
+        <div class="billing-toggle" role="group" aria-label="Billing Cycle">
+          <button type="button" class="billing-btn" id="oneTimeBtn" aria-pressed="true">
+            Fixed Project
+          </button>
+          <button type="button" class="billing-btn" id="retainerBtn" aria-pressed="false">
+            Monthly Retainer
+          </button>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <div class="price-card__top">
+              <h3>Landing Sprint</h3>
+              <p>Ideal for product launches, campaigns, and service pages.</p>
+              <div class="price-amount" data-fixed="$950" data-retainer="$1,400">
+                $950 <span>/ project</span>
+              </div>
+              <ul class="feature-list">
+                <li>Responsive hero, features, pricing &amp; FAQ sections</li>
+                <li>Mobile navigation drawer &amp; accessible controls</li>
+                <li>Fast loading &amp; cross-browser verification</li>
+              </ul>
+            </div>
+            <a href="#faq" class="btn btn--ghost">Review Details</a>
+          </article>
+
+          <article class="price-card price-card--featured">
+            <div class="price-card__top">
+              <h3>Product &amp; UI Build</h3>
+              <p>Best for multi-section web apps, dashboards, and UI systems.</p>
+              <div class="price-amount" data-fixed="$2,200" data-retainer="$2,900">
+                $2,200 <span>/ project</span>
+              </div>
+              <ul class="feature-list">
+                <li>Reusable component library &amp; design tokens</li>
+                <li>Interactive states, modals &amp; data views</li>
+                <li>Performance tuning &amp; clean documentation</li>
+              </ul>
+            </div>
+            <a href="#capabilities" class="btn btn--primary">Explore Capabilities</a>
+          </article>
+
+          <article class="price-card">
+            <div class="price-card__top">
+              <h3>UI Polish &amp; Audit</h3>
+              <p>Targeted improvements for existing interfaces and responsiveness.</p>
+              <div class="price-amount" data-fixed="$650" data-retainer="$1,100">
+                $650 <span>/ project</span>
+              </div>
+              <ul class="feature-list">
+                <li>Mobile layout fixes &amp; spacing refinement</li>
+                <li>Visual hierarchy &amp; CTA clarity improvements</li>
+                <li>Actionable code &amp; UX checklist</li>
+              </ul>
+            </div>
+            <a href="#faq" class="btn btn--ghost">Common Questions</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">FAQ</div>
+          <h2>Frequently asked questions</h2>
+          <p>Quick answers on deliverables, responsiveness, and workflow.</p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How are mobile and desktop layouts handled?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                <div class="faq-panel__content">
+                  Every layout is structured with fluid grids, scalable typography, and touch-friendly
+                  targets so key headlines and actions stay clear across phones, tablets, and wide screens.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Can you adapt this to React, Next.js, or Tailwind later?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                <div class="faq-panel__content">
+                  Yes. Because sections, tokens, and interactive states are modular by design, they
+                  map cleanly into component-based frameworks like React or Next.js.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What do you need to start a frontend build?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                <div class="faq-panel__content">
+                  A clear goal for the page or product, any brand colors or copy you already have,
+                  and a Figma file or rough wireframe if available.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer__inner">
+      <p>© 2026 Veloce Studio. Crafted for responsive web experiences.</p>
+      <div class="footer__links">
+        <a href="#capabilities">Capabilities</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Drawer Logic
+    const openDrawerBtn = document.getElementById("openDrawerBtn");
+    const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const drawerLinks = document.querySelectorAll(".drawer-link");
+
+    function setDrawerOpen(isOpen) {
+      mobileDrawer.classList.toggle("open", isOpen);
+      drawerBackdrop.classList.toggle("open", isOpen);
+      drawerBackdrop.hidden = !isOpen;
+      mobileDrawer.setAttribute("aria-hidden", String(!isOpen));
+      openDrawerBtn.setAttribute("aria-expanded", String(isOpen));
+      document.body.style.overflow = isOpen ? "hidden" : "";
+    }
+
+    openDrawerBtn.addEventListener("click", () => setDrawerOpen(true));
+    closeDrawerBtn.addEventListener("click", () => setDrawerOpen(false));
+    drawerBackdrop.addEventListener("click", () => setDrawerOpen(false));
+    drawerLinks.forEach((link) => link.addEventListener("click", () => setDrawerOpen(false)));
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && mobileDrawer.classList.contains("open")) {
+        setDrawerOpen(false);
+      }
+    });
+
+    // Hero Benchmark Switcher
+    const scenarios = {
+      landing: {
+        title: "SaaS Conversion Funnel",
+        badge: "Optimized",
+        m1Label: "Above-the-Fold Clarity",
+        m1Val: "96%",
+        m1Width: "96%",
+        m2Label: "Mobile Responsiveness",
+        m2Val: "99%",
+        m2Width: "99%",
+        m3Label: "CTA Interaction Rate",
+        m3Val: "88%",
+        m3Width: "88%",
+        note: "Avg. turnaround: 5 business days",
+        highlight: "+38% Lift"
+      },
+      dashboard: {
+        title: "Analytics Workspace UI",
+        badge: "Low Latency",
+        m1Label: "Filter & Table Responsiveness",
+        m1Val: "95%",
+        m1Width: "95%",
+        m2Label: "Component Consistency",
+        m2Val: "97%",
+        m2Width: "97%",
+        m3Label: "Keyboard & Focus Flow",
+        m3Val: "92%",
+        m3Width: "92%",
+        note: "Modular UI tokens & clean states",
+        highlight: "60fps Smooth"
+      }
+    };
+
+    const modePills = document.querySelectorAll(".mode-pill");
+    modePills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        const key = pill.dataset.scenario;
+        const data = scenarios[key];
+        if (!data) return;
+
+        modePills.forEach((p) => p.setAttribute("aria-pressed", String(p === pill)));
+
+        document.getElementById("previewTitle").textContent = data.title;
+        document.getElementById("previewBadge").textContent = data.badge;
+        document.getElementById("metricLabel1").textContent = data.m1Label;
+        document.getElementById("metricVal1").textContent = data.m1Val;
+        document.getElementById("bar1").style.width = data.m1Width;
+        document.getElementById("metricLabel2").textContent = data.m2Label;
+        document.getElementById("metricVal2").textContent = data.m2Val;
+        document.getElementById("bar2").style.width = data.m2Width;
+        document.getElementById("metricLabel3").textContent = data.m3Label;
+        document.getElementById("metricVal3").textContent = data.m3Val;
+        document.getElementById("bar3").style.width = data.m3Width;
+        document.getElementById("previewNote").textContent = data.note;
+        document.getElementById("previewHighlight").textContent = data.highlight;
+      });
+    });
+
+    // Pricing Toggle
+    const oneTimeBtn = document.getElementById("oneTimeBtn");
+    const retainerBtn = document.getElementById("retainerBtn");
+    const priceAmounts = document.querySelectorAll(".price-amount");
+
+    function updatePricing(mode) {
+      const isRetainer = mode === "retainer";
+      oneTimeBtn.setAttribute("aria-pressed", String(!isRetainer));
+      retainerBtn.setAttribute("aria-pressed", String(isRetainer));
+
+      priceAmounts.forEach((el) => {
+        const value = isRetainer ? el.dataset.retainer : el.dataset.fixed;
+        const suffix = isRetainer ? "/ month" : "/ project";
+        el.innerHTML = `${value} <span>${suffix}</span>`;
+      });
+    }
+
+    oneTimeBtn.addEventListener("click", () => updatePricing("fixed"));
+    retainerBtn.addEventListener("click", () => updatePricing("retainer"));
+
+    // FAQ Accordion
+    const faqTriggers = document.querySelectorAll(".faq-trigger");
+    faqTriggers.forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const expanded = trigger.getAttribute("aria-expanded") === "true";
+        const panel = trigger.nextElementSibling;
+        trigger.setAttribute("aria-expanded", String(!expanded));
+        panel.classList.toggle("open", !expanded);
+      });
+    });
+  </script>
+</body>
+</html>
